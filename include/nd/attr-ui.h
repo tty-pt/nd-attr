@@ -69,11 +69,9 @@ nd_attr_render_gauges(const void *state)
 static inline int
 on_attr_modal_close(bud_event *ev)
 {
-	(void)ev;
+	if (ev) bud_event_stop_propagation(ev);
 	nd_ui_set_active_modal("");
-#ifdef __wasm__
 	bud_app_set_state();
-#endif
 	return 0;
 }
 
@@ -173,9 +171,7 @@ nd_attr_on_action(bud_event *ev, const char *action_id)
 	} else {
 		nd_ui_set_active_modal("stats");
 	}
-#ifdef __wasm__
 	bud_app_set_state();
-#endif
 	return 0;
 }
 

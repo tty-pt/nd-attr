@@ -1,1 +1,1 @@
-CFLAGS-libnd-attr-o := -fPIC
+CFLAGS-libnd-attr-o += ${CFLAGS-LIB}
